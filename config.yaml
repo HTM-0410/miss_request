@@ -1,0 +1,94 @@
+# Default config for the Lab Coach monitoring MVP.
+# All values can be edited from the dashboard sidebar without code changes.
+
+# Discord role IDs in the AI20K Build Phase server.
+roles:
+  lab_coach_role_id: "1527919799731228723"
+  coach_role_id: "1527919808862228652"
+  mod_role_id: "1527919786850390116"
+  admin_role_id: "1527919782658945129"
+  bot_user_ids:
+    - "1480861618358452417" # Tro ly Kute
+  # Explicit user IDs that should be treated as Lab Coach even when they
+  # do not carry the Lab Coach role (e.g. senior coaches).
+  lab_coach_user_ids:
+    - "759055479723917364" # Vonhatcuong
+
+# Detection thresholds.
+detection:
+  # Reply chain window in minutes: when a follow-up message does not carry an
+  # explicit reply reference we still associate it to the same conversation
+  # if it lands within this time window for the same author.
+  conversation_window_minutes: 120
+  # Minimal confidence (0-1) to keep a request in the "high confidence" set.
+  high_confidence_threshold: 0.6
+  # Lower bound for marking a message as a possible request that still
+  # requires manual review.
+  review_threshold: 0.3
+
+# SLA: a request is considered "missed" when no Lab Coach reply has appeared
+# after this many minutes (relative to the latest export timestamp).
+sla:
+  miss_after_minutes: 120
+  # Use the export timestamp as the "now" anchor when working with historical
+  # data so the dashboard shows reproducible status.
+  use_export_timestamp_as_now: true
+
+# Vietnamese keyword hints used to detect implicit requests when a learner
+# does not tag a Lab Coach directly. Lower-cased, contains-match.
+keywords:
+  request_terms:
+    - "giup"
+    - "giúp"
+    - "ho tro"
+    - "hỗ trợ"
+    - "loi"
+    - "lỗi"
+    - "khong chay"
+    - "không chạy"
+    - "bi loi"
+    - "bị lỗi"
+    - "xem giup"
+    - "xem giúp"
+    - "review giup"
+    - "review giúp"
+    - "nho"
+    - "nhờ"
+    - "cho minh hoi"
+    - "cho mình hỏi"
+    - "hoi"
+    - "hỏi"
+    - "ticket"
+    - "issue"
+    - "case"
+    - "lab coach"
+  ignore_terms:
+    - "chao"
+    - "chào"
+    - "hello"
+    - "hi mn"
+    - "hi moi nguoi"
+    - "hi mọi người"
+    - "cam on"
+    - "cảm ơn"
+    - "cam on nhieu"
+    - "cảm ơn nhiều"
+    - "cam on anh"
+    - "cảm ơn anh"
+    - "cam on chi"
+    - "cảm ơn chị"
+    - "cam on btc"
+    - "cảm ơn btc"
+    - "cam on nh"
+    - "cam on a"
+    - "cam on c"
+    - "thanks"
+    - "thank you"
+    - "thank"
+    - "ty"
+    - "tks"
+    - "moew"
+    - "konochiwa"
+    - "bon soir"
+    - "ciao"
+    - "ni hao"
